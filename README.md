@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://github.com/Black-sys-dot">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=70A5FD&center=true&vCenter=true&width=600&lines=Building+AI+stuff+%F0%9F%A4%96;Agents+%E2%80%A2+LLMs+%E2%80%A2+Computer+Vision+%E2%80%A2+Audio;Training+models+that+probably+shouldn't+work;Ricing+Hyprland+at+3am+%F0%9F%8C%B8;Confident+starts%2C+tragic+endings.+Still+coding." alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=70A5FD&center=true&vCenter=true&width=600&lines=Building+AI+stuff+%F0%9F%A4%96;AI+agents+%E2%80%A2+Hypervisors+%E2%80%A2+Games;Bots+that+work+while+I+sleep;Ricing+Hyprland+at+3am+%F0%9F%8C%B8;Confident+starts%2C+tragic+endings.+Still+coding." alt="Typing SVG" />
   </a>
 </p>
 
@@ -20,10 +20,10 @@
 
 ### 🧠 About me
 
-- 🤖 Building **AI systems**: agentic terminals, multi-agent debates, RAG pipelines
-- 👁️ Into **vision & audio**: gesture control, lip-sync animation, AI explainer-video generation
-- 🧪 Still love the **from-scratch ML** grind: SVM duals, softmax regression, triplet-loss embeddings
-- 🎮 Make **games & sims** on the side (Godot, C#)
+- 🤖 Building **AI agents**: an agentic AI terminal and bots that work 24/7 on their own computers
+- 🛡️ Into **systems**: a KVM hypervisor dashboard with locked-down network isolation
+- 📊 Turning data into **dashboards**: accident hotspot analysis for Pune
+- 🎮 Making **games** on the side (Unity, Godot)
 - 🐧 Spend way too long **ricing Hyprland**
 - ⚡ Motto: *if it runs without errors, I get suspicious*
 
@@ -32,13 +32,13 @@
 ### 🛠️ Tech stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,sklearn,cpp,java,js,ts,cs&theme=dark" /><br/>
-  <img src="https://skillicons.dev/icons?i=html,css,lua,godot,linux,arch,bash,git,github&theme=dark" />
+  <img src="https://skillicons.dev/icons?i=python,ts,js,react,fastapi,cs,cpp,java,pytorch,sklearn&theme=dark" /><br/>
+  <img src="https://skillicons.dev/icons?i=unity,godot,docker,linux,arch,bash,html,css,git,github&theme=dark" />
 </p>
 
 ---
 
-### 🚀 Featured projects
+### 🚀 Projects
 
 <table>
 <tr>
@@ -47,111 +47,64 @@
 #### 🖥️ [zani-terminal](https://github.com/Black-sys-dot/zani-terminal)
 A fully agentic AI terminal that manages memory, caching, tools and code execution like a real system.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![LLM](https://img.shields.io/badge/LLM%20Agents-bf91f3?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![LLM Agents](https://img.shields.io/badge/LLM%20Agents-bf91f3?style=flat-square)
 
 </td>
 <td width="50%" valign="top">
 
-#### 🗣️ [multi-agent-debate](https://github.com/Black-sys-dot/multi-agent-debate)
-AI agents argue it out with memory, turn control, logging and a final judge.
+#### 🤖 [Grok Ripeoff](https://github.com/Black-sys-dot/grok-bot-ripeoff)
+Bots that work around the clock on their own Linux computer: browse, fill forms, run commands, repeat tasks on a schedule and even spawn other bots. Give one a job, close your laptop, read the result later.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Multi-Agent](https://img.shields.io/badge/Multi--Agent-bf91f3?style=flat-square)
+📦 [Download the AppImage](https://github.com/Black-sys-dot/grok-bot-ripeoff/releases/latest)
 
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-#### 👄 [lip-sync-delta](https://github.com/Black-sys-dot/lip-sync-delta)
-Lightweight audio-driven facial landmark animation using frame-wise delta prediction, no sequential models.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Audio to Face](https://img.shields.io/badge/Audio%20%E2%86%92%20Face-70a5fd?style=flat-square)
-
-</td>
-<td valign="top">
-
-#### 🎬 [visual-learning-ai-video-synthesis](https://github.com/Black-sys-dot/visual-learning-ai-video-synthesis)
-Analyzes explainer-video styles and auto-generates short technical explainer videos with AI + animation.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![GenAI](https://img.shields.io/badge/GenAI-bf91f3?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 </td>
 </tr>
 <tr>
-<td valign="top">
+<td width="50%" valign="top">
+
+#### 🛡️ [Rangda Core Hypervisor](https://github.com/Black-sys-dot/hypervisor)
+VM management + network isolation platform. React dashboard over a FastAPI backend driving libvirt/KVM, with noVNC console, live host metrics, and an isolated intake node that quarantines untrusted ISOs behind nftables.
+
+🎥 [Watch the demo](https://lnkd.in/p/ddynNdME)
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![KVM / libvirt](https://img.shields.io/badge/KVM%20/%20libvirt-70a5fd?style=flat-square)
+
+</td>
+<td width="50%" valign="top">
 
 #### 🚨 [ALERT-ACC](https://github.com/Black-sys-dot/accident-analysis-system)
-Accident analysis dashboard for Pune: spatial hotspots, temporal trends, clustering and heatmaps.
+Data-driven accident analysis dashboard for Pune: spatial hotspots, temporal trends, clustering algorithms, heatmaps and interactive analytics.
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Clustering](https://img.shields.io/badge/Clustering-70a5fd?style=flat-square)
-
-</td>
-<td valign="top">
-
-#### ✋ [The-Hand-of-Code](https://github.com/Black-sys-dot/The-Hand-of-Code)
-Real-time hand-gesture control for visual effects and audio using computer vision.
-
-![Computer Vision](https://img.shields.io/badge/Computer%20Vision-70a5fd?style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-#### 🕹️ [DormGPT](https://github.com/Black-sys-dot/DormGPT)
-Cozy pixel-art AI management game for the Codex Community Game Jam. Train models, earn passive income, upgrade your dorm into an AI lab.
-
-![Godot](https://img.shields.io/badge/Godot-478CBF?style=flat-square&logo=godotengine&logoColor=white) ![Game Jam](https://img.shields.io/badge/Game%20Jam-bf91f3?style=flat-square)
-
-</td>
-<td valign="top">
-
-#### 🌸 [hyprland-anime-rice](https://github.com/Black-sys-dot/hyprland-anime-rice)
-Hyprland rice with an interactive 3D parallax desktop widget, 60 FPS full-screen CAVA visualizer and MPRIS music.
-
-![Lua](https://img.shields.io/badge/Lua-2C2D72?style=flat-square&logo=lua&logoColor=white) ![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=flat-square&logo=hyprland&logoColor=black)
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-#### 🧭 [Internship-recommender](https://github.com/Black-sys-dot/Internship-recommender)
-Thinks like a recruiter, trains like a face-recognition model. Triplet loss + embeddings + rules to match students to internships.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Embeddings](https://img.shields.io/badge/Triplet%20Loss-70a5fd?style=flat-square)
-
-</td>
-<td valign="top">
-
-#### 📐 [SVM-Hard-Margin-RBF](https://github.com/Black-sys-dot/SVM-Hard-Margin-RBF)
-RBF-kernel SVM solved from scratch via the dual problem with quadratic programming, on MNIST.
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![From Scratch](https://img.shields.io/badge/From%20Scratch-70a5fd?style=flat-square)
 
 </td>
 </tr>
 </table>
 
-<details>
-<summary><b>🗂️ More projects</b></summary>
-<br/>
+### 🎮 Games
 
-| Project | What it is |
-|---|---|
-| [rag-system](https://github.com/Black-sys-dot/rag-system) | Retrieval-augmented generation pipeline |
-| [LORA_training](https://github.com/Black-sys-dot/LORA_training) | LoRA fine-tuning |
-| [agent-book-simulation](https://github.com/Black-sys-dot/agent-book-simulation) | Agent-based simulation |
-| [mnist-smoothie](https://github.com/Black-sys-dot/mnist-smoothie) | Softmax regression reading handwritten digits. Just pixels, math and magic ✨ |
-| [ml-income-prediction](https://github.com/Black-sys-dot/ml-income-prediction) | Predicting who earns >50K from census data |
-| [cat-and-dog-classifier](https://github.com/Black-sys-dot/cat-and-dog-classifier) | SVM that barks and meows 🐾 |
-| [solar_system_sim](https://github.com/Black-sys-dot/solar_system_sim) | Solar system simulation in C# |
-| [Goldcrust](https://github.com/Black-sys-dot/Goldcrust) | Food delivery site |
-| [Maze-Generator](https://github.com/Black-sys-dot/Maze-Generator-OOPs-mini-project-) | OOP maze generator in Java |
-| [jenna-rice](https://github.com/Black-sys-dot/jenna-rice) · [nand-kitty-rice](https://github.com/Black-sys-dot/nand-kitty-rice) | More rices: Hyprland, kitty + fastfetch with hand-cut icons |
-| [Design-and-Analysis-of-Algorithms](https://github.com/Black-sys-dot/Design-and-Analysis-of-Algorithms) | DAA coursework in C++ |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-</details>
+#### 🪐 [solar_system_sim](https://github.com/Black-sys-dot/solar_system_sim)
+A space game built in Unity around a simulated solar system.
+
+![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white) ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square)
+
+</td>
+<td width="50%" valign="top">
+
+#### 🕹️ [DormGPT](https://github.com/Black-sys-dot/DormGPT)
+Cozy pixel-art AI management game for the Codex Community Game Jam. Train models, earn passive income, upgrade your dorm into the ultimate AI lab.
+
+![Godot](https://img.shields.io/badge/Godot-478CBF?style=flat-square&logo=godotengine&logoColor=white) ![Game Jam](https://img.shields.io/badge/Game%20Jam-bf91f3?style=flat-square)
+
+</td>
+</tr>
+</table>
 
 ---
 
