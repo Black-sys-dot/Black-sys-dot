@@ -16,7 +16,7 @@
 
 ---
 
-<img align="right" src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="360" alt="coding" />
+<img align="right" src="./assets/coding.gif" width="360" alt="coding" />
 
 ### 🧠 About me
 
@@ -152,6 +152,16 @@ RBF-kernel SVM solved from scratch via the dual problem with quadratic programmi
 | [Design-and-Analysis-of-Algorithms](https://github.com/Black-sys-dot/Design-and-Analysis-of-Algorithms) | DAA coursework in C++ |
 
 </details>
+
+---
+
+### 🔀 Open source contributions
+
+<p align="center">
+  <a href="https://github.com/pulls?q=is%3Apr+author%3ABlack-sys-dot+is%3Amerged+-user%3ABlack-sys-dot">
+    <img src="https://raw.githubusercontent.com/Black-sys-dot/Black-sys-dot/output/merged-prs.svg" width="100%" alt="Merged pull requests" />
+  </a>
+</p>
 
 ---
 

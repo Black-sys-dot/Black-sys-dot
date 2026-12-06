@@ -3,6 +3,7 @@
 Runs in GitHub Actions with GITHUB_TOKEN; no third-party services needed.
 Usage: python stats.py <username> <out_dir>
 """
+import base64
 import json
 import os
 import sys
@@ -39,10 +40,6 @@ user = gql(
     """query($login: String!) {
       user(login: $login) {
         createdAt
-        pullRequests { totalCount }
-        merged: pullRequests(states: MERGED) { totalCount }
-        issues { totalCount }
-        repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, ISSUE]) { totalCount }
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
           totalCount
           nodes {
@@ -80,14 +77,30 @@ for year in range(start_year, now.year + 1):
 
 repos = user["repositories"]["nodes"]
 stars = sum(r["stargazerCount"] for r in repos)
-prs, merged = user["pullRequests"]["totalCount"], user["merged"]["totalCount"]
+
+# Pull requests into other people's repos: the ones that matter most.
+ext = gql(
+    """query($merged: String!, $all: String!) {
+      all: search(query: $all, type: ISSUE, first: 1) { issueCount }
+      merged: search(query: $merged, type: ISSUE, first: 100) {
+        issueCount
+        nodes { ... on PullRequest {
+          title mergedAt additions deletions
+          repository { nameWithOwner stargazerCount owner { avatarUrl } }
+        } }
+      }
+    }""",
+    all=f"author:{USER} is:pr -user:{USER}",
+    merged=f"author:{USER} is:pr is:merged -user:{USER}",
+)
+merged_prs = sorted(ext["merged"]["nodes"], key=lambda p: p["mergedAt"], reverse=True)
 
 stats = [
+    ("PRs merged upstream", len(merged_prs)),
+    ("Projects contributed to", len({p["repository"]["nameWithOwner"] for p in merged_prs})),
+    ("Lines merged upstream", sum(p["additions"] for p in merged_prs)),
     ("Total contributions", contributions),
     ("Commits", commits),
-    ("Pull requests", prs),
-    ("PRs merged", merged),
-    ("Repos contributed to", user["repositoriesContributedTo"]["totalCount"]),
     ("Own projects", user["repositories"]["totalCount"]),
     ("Stars earned", stars),
 ]
@@ -96,6 +109,9 @@ STYLE = f"""<style>
   .t {{ font: 600 18px 'Segoe UI', Ubuntu, sans-serif; fill: {TITLE}; }}
   .l {{ font: 400 14px 'Segoe UI', Ubuntu, sans-serif; fill: {TEXT}; }}
   .v {{ font: 700 14px 'Segoe UI', Ubuntu, sans-serif; fill: {ACCENT}; }}
+  .r {{ font: 600 14px 'Segoe UI', Ubuntu, sans-serif; fill: {TITLE}; }}
+  .add {{ font: 600 12px 'Segoe UI', Ubuntu, sans-serif; fill: #9ece6a; }}
+  .del {{ font: 600 12px 'Segoe UI', Ubuntu, sans-serif; fill: #f7768e; }}
   .s {{ font: 400 11px 'Segoe UI', Ubuntu, sans-serif; fill: {MUTED}; }}
   .row {{ opacity: 0; animation: in .5s ease-out forwards; }}
   .bar {{ transform-origin: left; transform: scaleX(0); animation: grow .8s ease-out forwards; }}
@@ -120,7 +136,7 @@ for i, (label, value) in enumerate(stats):
     y = 70 + i * 26
     rows.append(
         f'<g class="row" style="animation-delay:{150 + i * 120}ms">'
-        f'<text x="25" y="{y}" class="l">{escape(label)}</text>'
+        f'<text x="25" y="{y}" class="{"r" if "upstream" in label or "contributed" in label else "l"}">{escape(label)}</text>'
         f'<text x="370" y="{y}" class="v" text-anchor="end">{value:,}</text></g>'
     )
 rows.append(f'<text x="25" y="{70 + len(stats) * 26}" class="s">updated {now:%d %b %Y}</text>')
@@ -153,8 +169,45 @@ langs_body = (
 )
 langs_svg = card(395, 85 + len(stats) * 26, "💻 Most Used Languages", langs_body)
 
+
+
+# Merged PRs card
+def avatar(url):
+    try:
+        with urllib.request.urlopen(url + ("&" if "?" in url else "?") + "s=64") as r:
+            return f"data:{r.headers.get_content_type()};base64,{base64.b64encode(r.read()).decode()}"
+    except Exception:
+        return ""
+
+
+def clip(text, n):
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
+SHOW = 8
+pr_rows = []
+for i, p in enumerate(merged_prs[:SHOW]):
+    y = 62 + i * 54
+    repo = p["repository"]
+    img = avatar(repo["owner"]["avatarUrl"])
+    pr_rows.append(
+        f'<g class="row" style="animation-delay:{150 + i * 110}ms">'
+        f'<clipPath id="a{i}"><circle cx="41" cy="{y + 16}" r="16"/></clipPath>'
+        + (f'<image href="{img}" x="25" y="{y}" width="32" height="32" clip-path="url(#a{i})"/>' if img else "")
+        + f'<text x="70" y="{y + 13}" class="r">{escape(repo["nameWithOwner"])}'
+        f'<tspan class="s" dx="8">★ {repo["stargazerCount"]:,}</tspan></text>'
+        f'<text x="70" y="{y + 32}" class="l" style="font-size:13px">{escape(clip(p["title"], 72))}</text>'
+        f'<text x="805" y="{y + 13}" text-anchor="end"><tspan class="add">+{p["additions"]:,}</tspan>'
+        f'<tspan class="del" dx="6">−{p["deletions"]:,}</tspan></text>'
+        f'<text x="805" y="{y + 32}" class="s" text-anchor="end">merged {datetime.fromisoformat(p["mergedAt"].replace("Z", "+00:00")):%d %b %Y}</text></g>'
+    )
+footer_y = 62 + min(len(merged_prs), SHOW) * 54 + 8
+more = f" · +{len(merged_prs) - SHOW} more" if len(merged_prs) > SHOW else ""
+pr_rows.append(f'<text x="25" y="{footer_y}" class="s">{len(merged_prs)} PRs merged into other people\'s projects{more} · updated {now:%d %b %Y}</text>')
+prs_svg = card(830, footer_y + 22, "🔀 Merged Pull Requests", "\n".join(pr_rows))
+
 os.makedirs(OUT, exist_ok=True)
-for name, svg in (("stats.svg", stats_svg), ("languages.svg", langs_svg)):
+for name, svg in (("stats.svg", stats_svg), ("languages.svg", langs_svg), ("merged-prs.svg", prs_svg)):
     with open(os.path.join(OUT, name), "w") as f:
         f.write(svg)
 print(dict(stats), top)
