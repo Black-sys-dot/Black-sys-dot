@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="395" height="267" viewBox="0 0 395 267">
+<style>
+  .t { font: 600 18px 'Segoe UI', Ubuntu, sans-serif; fill: #70a5fd; }
+  .l { font: 400 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c0caf5; }
+  .v { font: 700 14px 'Segoe UI', Ubuntu, sans-serif; fill: #bf91f3; }
+  .r { font: 600 14px 'Segoe UI', Ubuntu, sans-serif; fill: #70a5fd; }
+  .add { font: 600 12px 'Segoe UI', Ubuntu, sans-serif; fill: #9ece6a; }
+  .del { font: 600 12px 'Segoe UI', Ubuntu, sans-serif; fill: #f7768e; }
+  .s { font: 400 11px 'Segoe UI', Ubuntu, sans-serif; fill: #565f89; }
+  .row { opacity: 0; animation: in .5s ease-out forwards; }
+  .bar { transform-origin: left; transform: scaleX(0); animation: grow .8s ease-out forwards; }
+  @keyframes in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { to { transform: scaleX(1); } }
+</style>
+<rect x="0.5" y="0.5" rx="6" width="394" height="266" fill="#1a1b27" stroke="#2a2e45"/>
+<text x="25" y="35" class="t">📊 GitHub Stats</text>
+<g class="row" style="animation-delay:150ms"><text x="25" y="70" class="r">PRs merged upstream</text><text x="370" y="70" class="v" text-anchor="end">7</text></g>
+<g class="row" style="animation-delay:270ms"><text x="25" y="96" class="r">Projects contributed to</text><text x="370" y="96" class="v" text-anchor="end">7</text></g>
+<g class="row" style="animation-delay:390ms"><text x="25" y="122" class="r">Lines merged upstream</text><text x="370" y="122" class="v" text-anchor="end">1,303</text></g>
+<g class="row" style="animation-delay:510ms"><text x="25" y="148" class="l">Total contributions</text><text x="370" y="148" class="v" text-anchor="end">327</text></g>
+<g class="row" style="animation-delay:630ms"><text x="25" y="174" class="l">Commits</text><text x="370" y="174" class="v" text-anchor="end">198</text></g>
+<g class="row" style="animation-delay:750ms"><text x="25" y="200" class="l">Own projects</text><text x="370" y="200" class="v" text-anchor="end">24</text></g>
+<g class="row" style="animation-delay:870ms"><text x="25" y="226" class="l">Stars earned</text><text x="370" y="226" class="v" text-anchor="end">3</text></g>
+<text x="25" y="252" class="s">updated 12 Dec 2026</text>
+</svg>

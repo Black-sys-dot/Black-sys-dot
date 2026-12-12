@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="395" height="267" viewBox="0 0 395 267">
+<style>
+  .t { font: 600 18px 'Segoe UI', Ubuntu, sans-serif; fill: #70a5fd; }
+  .l { font: 400 14px 'Segoe UI', Ubuntu, sans-serif; fill: #c0caf5; }
+  .v { font: 700 14px 'Segoe UI', Ubuntu, sans-serif; fill: #bf91f3; }
+  .r { font: 600 14px 'Segoe UI', Ubuntu, sans-serif; fill: #70a5fd; }
+  .add { font: 600 12px 'Segoe UI', Ubuntu, sans-serif; fill: #9ece6a; }
+  .del { font: 600 12px 'Segoe UI', Ubuntu, sans-serif; fill: #f7768e; }
+  .s { font: 400 11px 'Segoe UI', Ubuntu, sans-serif; fill: #565f89; }
+  .row { opacity: 0; animation: in .5s ease-out forwards; }
+  .bar { transform-origin: left; transform: scaleX(0); animation: grow .8s ease-out forwards; }
+  @keyframes in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { to { transform: scaleX(1); } }
+</style>
+<rect x="0.5" y="0.5" rx="6" width="394" height="266" fill="#1a1b27" stroke="#2a2e45"/>
+<text x="25" y="35" class="t">💻 Most Used Languages</text>
+<clipPath id="c"><rect x="25" y="52" width="345" height="10" rx="5"/></clipPath><g clip-path="url(#c)" class="bar"><rect x="25.00" y="52" width="119.02" height="10" fill="#3572A5"/><rect x="144.02" y="52" width="67.64" height="10" fill="#f1e05a"/><rect x="211.66" y="52" width="52.03" height="10" fill="#DA5B0B"/><rect x="263.69" y="52" width="35.69" height="10" fill="#3178c6"/><rect x="299.38" y="52" width="23.57" height="10" fill="#663399"/><rect x="322.95" y="52" width="22.50" height="10" fill="#178600"/><rect x="345.45" y="52" width="17.57" height="10" fill="#e34c26"/><rect x="363.02" y="52" width="6.98" height="10" fill="#89e051"/></g><g class="row" style="animation-delay:300ms"><circle cx="30" cy="97" r="5" fill="#3572A5"/><text x="41" y="102" class="l">Python <tspan class="s">34.5%</tspan></text></g>
+<g class="row" style="animation-delay:400ms"><circle cx="210" cy="97" r="5" fill="#f1e05a"/><text x="221" y="102" class="l">JavaScript <tspan class="s">19.6%</tspan></text></g>
+<g class="row" style="animation-delay:500ms"><circle cx="30" cy="133" r="5" fill="#DA5B0B"/><text x="41" y="138" class="l">Jupyter Notebook <tspan class="s">15.1%</tspan></text></g>
+<g class="row" style="animation-delay:600ms"><circle cx="210" cy="133" r="5" fill="#3178c6"/><text x="221" y="138" class="l">TypeScript <tspan class="s">10.3%</tspan></text></g>
+<g class="row" style="animation-delay:700ms"><circle cx="30" cy="169" r="5" fill="#663399"/><text x="41" y="174" class="l">CSS <tspan class="s">6.8%</tspan></text></g>
+<g class="row" style="animation-delay:800ms"><circle cx="210" cy="169" r="5" fill="#178600"/><text x="221" y="174" class="l">C# <tspan class="s">6.5%</tspan></text></g>
+<g class="row" style="animation-delay:900ms"><circle cx="30" cy="205" r="5" fill="#e34c26"/><text x="41" y="210" class="l">HTML <tspan class="s">5.1%</tspan></text></g>
+<g class="row" style="animation-delay:1000ms"><circle cx="210" cy="205" r="5" fill="#89e051"/><text x="221" y="210" class="l">Shell <tspan class="s">2.0%</tspan></text></g><text x="25" y="252" class="s">across 24 own repos · forks excluded</text>
+</svg>
